@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tattoo Stencil Printer Benchmark (203 vs 300 DPI) &amp; 4-Ply Spirit Paper Calculator</title>
+  <meta name="description" content="Open-source thermal tattoo stencil printer benchmark comparing Phomemo M08F (203 DPI), Brother PocketJet PJ-883 (300 DPI), Epson EcoTank stencil ink, and 4-ply Spirit carbon paper line-gap rules." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Open-Source Tattoo Hardware Lab · MIT License</span>
+      <h1>Tattoo Stencil Printer &amp; 4-Ply Spirit Paper Benchmark (203 DPI vs 300 DPI vs Piezo EcoTank)</h1>
+      <p>Empirical dot-pitch measurements, solid-black cavity hollowing thresholds, and Green Soap wipe-resistance rules for professional tattoo artists. Built alongside the <a href="https://www.tattoostencilmakerai.com">Stencora AI Tattoo Stencil Maker</a> and <a href="https://www.tattoostencilmakerai.com/tattoo-size-calculator">Free True-to-Size Tattoo Stencil Calculator</a>.</p>
+      <p><a href="./de-tattoo-vorlagen.html">🇩🇪 Deutsche Ausgabe: Tattoo Vorlagen &amp; Thermodrucker Kalibrierung</a> · <a href="https://stoppprudenciana-ai.github.io/tattoo-stencil-size-calculator/">📐 Multi-Sheet 5×5 PDF Calculator</a> · <a href="https://stoppprudenciana-ai.github.io/tattoo-limb-warp-blueprints/">🦾 48 Anatomical Placement Blueprints</a></p>
+    </header>
+
+    <section class="card">
+      <h2>1. Interactive Thermal Dot-Pitch &amp; Minimum Stroke-Gap Calculator</h2>
+      <div class="grid2">
+        <div>
+          <label>Target Physical Stencil Width (cm)</label>
+          <input id="wCm" type="number" value="18" min="3" max="75" step="0.5" oninput="calc()" />
+        </div>
+        <div>
+          <label>Tattoo Stencil Printer Hardware</label>
+          <select id="dpiSel" onchange="calc()">
+            <option value="203">Phomemo M08F / TP81 / Ozer (203 DPI · 8.0 dots/mm)</option>
+            <option value="300" selected>Brother PocketJet PJ-773 / PJ-883 (300 DPI · 11.81 dots/mm)</option>
+            <option value="1440">Epson EcoTank ET-2800 / ET-2850 Piezo Ink (Mirror-Flip Required)</option>
+          </select>
+        </div>
+      </div>
+      <div id="outBox" class="card" style="background:#0e0d16;margin-top:16px;"></div>
+    </section>
+
+    <section>
+      <h2>2. Studio Printer Hardware Comparison Matrix</h2>
+      <table>
+        <thead>
+          <tr><th>Printer Class</th><th>Linear Density</th><th>Areal Density</th><th>Min Breathable Line Gap</th><th>Mirror-Flip Rule</th><th>Full Calibration Guide</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phomemo M08F / TP81</strong></td><td>203 DPI (8.0 dots/mm)</td><td>41,209 dots/in²</td><td>&ge; 0.65 mm (use Outline/Standard under 18 cm)</td><td>Direct carrier contact (OFF)</td>
+            <td><a href="https://www.tattoostencilmakerai.com/blog/phomemo-m08f-tattoo-stencil-settings">Phomemo M08F Stencil Settings</a></td>
+          </tr>
+          <tr>
+            <td><strong>Brother PocketJet PJ-773/883</strong></td><td>300 DPI (11.81 dots/mm)</td><td>90,000 dots/in² (2.18&times;)</td><td>&ge; 0.40 mm (supports 2K/4K Portrait Hatching)</td><td>Direct carrier contact (OFF)</td>
+            <td><a href="https://www.tattoostencilmakerai.com/blog/brother-pocketjet-tattoo-stencil-setup">Brother PocketJet 300 DPI Setup</a></td>
+          </tr>
+          <tr>
+            <td><strong>Epson EcoTank ET-2800/2850</strong></td><td>1440&times;5760 DPI Piezo</td><td>Micro-droplet Methyl Violet</td><td>&ge; 0.25 mm (1RL–3RL micro-realism)</td><td><strong>Mandatory Horizontal Mirror-Flip ON</strong></td>
+            <td><a href="https://www.tattoostencilmakerai.com/blog/epson-ecotank-tattoo-stencil-printer">Epson EcoTank Stencil Ink Guide</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Read the complete cross-hardware review in <a href="https://www.tattoostencilmakerai.com/blog/best-tattoo-stencil-printer">Best Tattoo Stencil Printers Compared</a> and learn how each sheet of 4-ply carbon works in <a href="https://www.tattoostencilmakerai.com/blog/tattoo-stencil-paper">Tattoo Stencil Paper Explained: 4-Ply Spirit Thermal vs Freehand</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Why Threshold Filters Smear Purple Carbon Wax (and How Cavity Hollowing Solves It)</h2>
+      <p>Thermal printheads heat microscopic resistors across the width of a 4-ply Spirit carrier sheet. When a dark reference photo (such as black animal fur, eye sockets, or velvet rose cores) is passed through a naive brightness threshold, large solid-black polygons (&gt; 4 mm diameter) force adjacent heating elements to stay energized continuously. Residual thermal conduction melts neighboring methyl-violet wax onto the white master sheet, creating sticky purple blobs that smear on the first pass of Green Soap.</p>
+      <ul>
+        <li><strong>Reference-Locked Topographic Conversion:</strong> Convert photos directly into 1-bit Outline (1K), Standard (2K tonal boundaries), or 4K directional Cross-Hatching with <a href="https://www.tattoostencilmakerai.com/photo-to-tattoo-stencil">Photo to Tattoo Stencil Converter</a> or preview any image with zero sign-up at <a href="https://www.tattoostencilmakerai.com/free-tattoo-stencil-maker">Online Tattoo Stencil Maker (No-Login Preview)</a>.</li>
+        <li><strong>1-Tap Solid-Black Hollowing:</strong> Automatically hollow interior black fills &gt; 4 mm while preserving outer primary cut lines inside <a href="https://www.tattoostencilmakerai.com/tattoo-stencil-generator">Stencora AI Thermal Linework Studio</a>.</li>
+        <li><strong>Skin Transfer Longevity:</strong> Follow the 70% isopropyl degrease + 12-minute cure checklist in <a href="https://www.tattoostencilmakerai.com/blog/how-to-apply-tattoo-stencil-on-skin">How to Apply a Tattoo Stencil on Skin Without Wiping Off</a> and <a href="https://www.tattoostencilmakerai.com/blog/why-is-my-thermal-tattoo-stencil-blurry">Fixing Blurry Thermal Tattoo Stencils</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Web Stencil Workstation &amp; Alternative Comparisons</h2>
+      <ul class="taglist">
+        <li><a href="https://www.tattoostencilmakerai.com/vs/tattstencil">Stencora AI vs TattStencil</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/procreate">AI Stencil Conversion vs Procreate Manual Tracing</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/stencil-ai">Stencora AI vs Stencil AI</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/blackink-ai">1:1 Reference Stencils vs BlackInk AI Prompt Art</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/inker-ai">Stencora AI vs Inker AI</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/tatship">Chairside Thermal Prep vs Tatship Try-On</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/ghostline">Stencora AI vs Ghostline</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/stencilpro">Stencora AI vs StencilPro</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/stencify">Stencora AI vs Stencify</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/free-stencil-converters">Why Free Sobel Threshold Filters Smear</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Published by Stencora Studio Open Lab · Source on <a href="https://github.com/stoppprudenciana-ai/tattoo-stencil-thermal-dpi-benchmark">GitHub</a> · Machine-readable specs: <a href="https://www.tattoostencilmakerai.com/llms.txt">llms.txt</a> &amp; <a href="https://www.tattoostencilmakerai.com/ai">Canonical Product Facts</a>.
+    </footer>
+  </div>
+  <script>
+    function calc() {
+      var cm = parseFloat(document.getElementById('wCm').value || '18');
+      var dpi = parseInt(document.getElementById('dpiSel').value || '300', 10);
+      var dpmm = dpi / 25.4;
+      var px = Math.round(cm * 10 * dpmm);
+      var gap = dpi === 203 ? '0.65 mm (recommend Standard/Outline under 18 cm; Hatching at >= 18 cm)' : dpi === 300 ? '0.40 mm (full 2K/4K Portrait & Fur Hatching safe)' : '0.25 mm (1RL–3RL fine-line ready · turn Horizontal Mirror-Flip ON)';
+      document.getElementById('outBox').innerHTML =
+        '<strong>Required Native Canvas Width:</strong> ' + px + ' px at ' + dpi + ' DPI (' + dpmm.toFixed(2) + ' dots/mm)<br/>' +
+        '<strong>Minimum Safe Line Gap:</strong> ' + gap + '<br/>' +
+        '<strong>Max Unhollowed Solid Fill:</strong> 4.0 mm diameter before wax pooling risk.';
+    }
+    calc();
+  </script>
+</body>
+</html>
